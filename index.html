@@ -1,0 +1,2892 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Saloni Mathure · Software Engineer</title>
+    <meta
+      name="description"
+      content="Saloni Mathure. Full-stack &amp; cloud software engineer. React, Next.js, Node.js, AWS, Kubernetes, Kafka."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #0a0d13;
+        --bg-alt: #0d111a;
+        --surface: #11151f;
+        --surface-2: #161b27;
+        --border: rgba(232, 237, 244, 0.09);
+        --border-strong: rgba(232, 237, 244, 0.16);
+        --text: #e9edf4;
+        --text-dim: #93a0b4;
+        --text-faint: #5c6779;
+        --accent: #6c8cff;
+        --accent-2: #ffb25e;
+        --accent-teal: #4fd6c4;
+        --accent-rgb: 108, 140, 255;
+        --glow: rgba(108, 140, 255, 0.35);
+        --shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
+        --radius-s: 10px;
+        --radius-m: 16px;
+        --radius-l: 24px;
+        --maxw: 1180px;
+        --ease: cubic-bezier(0.16, 0.8, 0.24, 1);
+      }
+      html[data-theme="light"] {
+        --bg: #f5f6fa;
+        --bg-alt: #eff1f7;
+        --surface: #ffffff;
+        --surface-2: #fbfbfe;
+        --border: rgba(16, 20, 28, 0.09);
+        --border-strong: rgba(16, 20, 28, 0.16);
+        --text: #12151c;
+        --text-dim: #545f70;
+        --text-faint: #8892a0;
+        --accent: #3d5afe;
+        --accent-2: #e07c1c;
+        --accent-teal: #0fa98f;
+        --accent-rgb: 61, 90, 254;
+        --glow: rgba(61, 90, 254, 0.18);
+        --shadow: 0 20px 50px rgba(20, 28, 45, 0.1);
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+        *,
+        *::before,
+        *::after {
+          animation-duration: 0.001ms !important;
+          animation-iteration-count: 1 !important;
+          transition-duration: 0.001ms !important;
+        }
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font-family: "Inter", sans-serif;
+        font-size: 16px;
+        line-height: 1.6;
+        -webkit-font-smoothing: antialiased;
+        transition:
+          background 0.4s var(--ease),
+          color 0.4s var(--ease);
+        overflow-x: hidden;
+      }
+      h1,
+      h2,
+      h3,
+      h4 {
+        font-family: "Space Grotesk", sans-serif;
+        margin: 0;
+        font-weight: 600;
+        letter-spacing: -0.01em;
+      }
+      p {
+        margin: 0;
+      }
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+      .mono {
+        font-family: "JetBrains Mono", monospace;
+      }
+      ::selection {
+        background: var(--accent);
+        color: #fff;
+      }
+      :focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 3px;
+        border-radius: 4px;
+      }
+
+      .wrap {
+        max-width: var(--maxw);
+        margin: 0 auto;
+        padding: 0 32px;
+      }
+      @media (max-width: 640px) {
+        .wrap {
+          padding: 0 20px;
+        }
+      }
+
+      .eyebrow {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 12.5px;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--accent);
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .eyebrow::before {
+        content: "";
+        width: 22px;
+        height: 1px;
+        background: var(--accent);
+        display: inline-block;
+      }
+
+      section {
+        position: relative;
+        padding: 110px 0;
+        scroll-margin-top: 88px;
+      }
+      @media (max-width: 780px) {
+        section {
+          padding: 74px 0;
+        }
+      }
+
+      /* ============================= BACKGROUND TEXTURE ============================= */
+      .grid-field {
+        position: fixed;
+        inset: 0;
+        z-index: 0;
+        pointer-events: none;
+        background-image:
+          linear-gradient(var(--border) 1px, transparent 1px),
+          linear-gradient(90deg, var(--border) 1px, transparent 1px);
+        background-size: 64px 64px;
+        mask-image: radial-gradient(
+          ellipse 70% 60% at 50% 0%,
+          black 10%,
+          transparent 75%
+        );
+        opacity: 0.55;
+      }
+      .orb {
+        position: fixed;
+        border-radius: 50%;
+        filter: blur(90px);
+        z-index: 0;
+        pointer-events: none;
+        opacity: 0.35;
+      }
+      .orb-a {
+        width: 520px;
+        height: 520px;
+        background: var(--accent);
+        top: -180px;
+        left: -160px;
+        animation: float1 22s ease-in-out infinite;
+      }
+      .orb-b {
+        width: 460px;
+        height: 460px;
+        background: var(--accent-2);
+        top: 20%;
+        right: -200px;
+        opacity: 0.2;
+        animation: float2 26s ease-in-out infinite;
+      }
+      .orb-c {
+        width: 400px;
+        height: 400px;
+        background: var(--accent-teal);
+        bottom: -160px;
+        left: 30%;
+        opacity: 0.18;
+        animation: float1 30s ease-in-out infinite reverse;
+      }
+      @keyframes float1 {
+        0%,
+        100% {
+          transform: translate(0, 0);
+        }
+        50% {
+          transform: translate(40px, 60px);
+        }
+      }
+      @keyframes float2 {
+        0%,
+        100% {
+          transform: translate(0, 0);
+        }
+        50% {
+          transform: translate(-50px, 40px);
+        }
+      }
+
+      /* ============================= NAV ============================= */
+      header {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 100;
+        backdrop-filter: blur(14px);
+        background: color-mix(in srgb, var(--bg) 72%, transparent);
+        border-bottom: 1px solid var(--border);
+      }
+      .nav {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        height: 74px;
+      }
+      .logo {
+        font-family: "Space Grotesk", sans-serif;
+        font-weight: 700;
+        font-size: 19px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .logo-mark {
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        padding: 2px;
+        background: linear-gradient(135deg, var(--accent), var(--accent-teal));
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 6px 18px var(--glow);
+        flex-shrink: 0;
+      }
+      .logo-mark img {
+        width: 100%;
+        height: 100%;
+        border-radius: 50%;
+        object-fit: cover;
+        display: block;
+        border: 2px solid var(--bg);
+      }
+      .nav-links {
+        display: flex;
+        align-items: center;
+        gap: 36px;
+      }
+      .nav-links a {
+        font-size: 14.5px;
+        color: var(--text-dim);
+        font-weight: 500;
+        transition: color 0.2s;
+        position: relative;
+      }
+      .nav-links a:hover {
+        color: var(--text);
+      }
+      .nav-right {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+      }
+      .icon-btn {
+        width: 38px;
+        height: 38px;
+        border-radius: 10px;
+        border: 1px solid var(--border);
+        background: var(--surface);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        color: var(--text);
+        transition:
+          border-color 0.2s,
+          transform 0.2s;
+      }
+      .icon-btn:hover {
+        border-color: var(--border-strong);
+        transform: translateY(-1px);
+      }
+      .btn {
+        font-family: "Inter", sans-serif;
+        font-weight: 600;
+        font-size: 14px;
+        padding: 10px 20px;
+        border-radius: 10px;
+        border: 1px solid transparent;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        transition:
+          transform 0.2s var(--ease),
+          box-shadow 0.2s,
+          opacity 0.2s;
+      }
+      .btn-primary {
+        background: var(--text);
+        color: var(--bg);
+      }
+      .btn-primary:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 24px rgba(0, 0, 0, 0.25);
+      }
+      .btn-ghost {
+        background: transparent;
+        border: 1px solid var(--border-strong);
+        color: var(--text);
+      }
+      .btn-ghost:hover {
+        border-color: var(--accent);
+        color: var(--accent);
+      }
+      .hamburger {
+        display: none;
+      }
+
+      @media (max-width: 900px) {
+        .nav-links {
+          display: none;
+        }
+        .hamburger {
+          display: flex;
+        }
+      }
+
+      /* mobile menu */
+      .mobile-menu {
+        position: fixed;
+        inset: 74px 0 0 0;
+        z-index: 99;
+        background: var(--bg);
+        display: none;
+        flex-direction: column;
+        padding: 30px 24px;
+        gap: 22px;
+        border-top: 1px solid var(--border);
+      }
+      .mobile-menu.open {
+        display: flex;
+      }
+      .mobile-menu a {
+        font-size: 20px;
+        font-family: "Space Grotesk", sans-serif;
+        font-weight: 600;
+      }
+
+      /* ============================= HERO ============================= */
+      .hero {
+        min-height: 100svh;
+        display: flex;
+        align-items: center;
+        position: relative;
+        z-index: 2;
+        padding-top: 110px;
+        padding-bottom: 60px;
+      }
+      .hero-grid {
+        display: grid;
+        grid-template-columns: 1.05fr 0.95fr;
+        gap: 40px;
+        align-items: center;
+      }
+      @media (max-width: 980px) {
+        .hero-grid {
+          grid-template-columns: 1fr;
+          gap: 64px;
+        }
+      }
+
+      .hero-title {
+        font-size: clamp(2.6rem, 6vw, 4.4rem);
+        line-height: 1.02;
+        margin: 20px 0 22px;
+        letter-spacing: -0.02em;
+      }
+      .hero-title .grad {
+        background: linear-gradient(100deg, var(--accent), var(--accent-teal));
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+      .hero-sub {
+        font-size: 18px;
+        color: var(--text-dim);
+        max-width: 520px;
+        margin-bottom: 36px;
+        line-height: 1.65;
+      }
+      .hero-cta {
+        display: flex;
+        gap: 14px;
+        flex-wrap: wrap;
+        margin-bottom: 48px;
+      }
+      .hero-meta {
+        display: flex;
+        gap: 24px;
+        flex-wrap: wrap;
+        font-family: "JetBrains Mono", monospace;
+        font-size: 13px;
+        color: var(--text-faint);
+      }
+      .hero-meta span {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .dot-live {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: #4ade80;
+        box-shadow: 0 0 0 3px rgba(74, 222, 128, 0.18);
+        animation: pulse 2s infinite;
+      }
+      @keyframes pulse {
+        0%,
+        100% {
+          opacity: 1;
+        }
+        50% {
+          opacity: 0.4;
+        }
+      }
+
+      /* --- 3D signature stack --- */
+      .stack-scene {
+        perspective: 1600px;
+        height: 420px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: relative;
+      }
+      .stack {
+        position: relative;
+        width: 320px;
+        height: 150px;
+        transform-style: preserve-3d;
+        transform: rotateX(52deg) rotateZ(-38deg);
+        transition: transform 0.3s ease-out;
+        will-change: transform;
+      }
+      .layer {
+        position: absolute;
+        inset: 0;
+        border-radius: 18px;
+        border: 1px solid var(--border-strong);
+        background: color-mix(in srgb, var(--surface) 90%, transparent);
+        backdrop-filter: blur(6px);
+        box-shadow: 0 24px 46px -16px rgba(0, 0, 0, 0.55);
+        padding: 18px 22px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: 6px;
+        transition:
+          transform 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+          opacity 0.5s ease;
+      }
+      .layer .lbl {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 10.5px;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+      }
+      .layer .stk {
+        font-size: 13px;
+        color: var(--text-dim);
+        font-weight: 500;
+      }
+      .layer-ui {
+        border-left: 3px solid var(--accent);
+      }
+      .layer-ui .lbl {
+        color: var(--accent);
+      }
+      .layer-service {
+        border-left: 3px solid var(--accent-teal);
+      }
+      .layer-service .lbl {
+        color: var(--accent-teal);
+      }
+      .layer-data {
+        border-left: 3px solid var(--accent-2);
+      }
+      .layer-data .lbl {
+        color: var(--accent-2);
+      }
+      .layer-cloud {
+        border-left: 3px solid var(--text-faint);
+      }
+      .layer-cloud .lbl {
+        color: var(--text-dim);
+      }
+      @media (max-width: 980px) {
+        .stack-scene {
+          height: 340px;
+        }
+        .stack {
+          width: 260px;
+          height: 130px;
+        }
+      }
+
+      /* ticker */
+      .ticker-wrap {
+        border-top: 1px solid var(--border);
+        border-bottom: 1px solid var(--border);
+        overflow: hidden;
+        padding: 16px 0;
+        position: relative;
+        z-index: 2;
+        background: color-mix(in srgb, var(--surface) 45%, transparent);
+      }
+      .ticker {
+        display: flex;
+        gap: 0;
+        width: max-content;
+        animation: scroll-left 32s linear infinite;
+      }
+      .ticker:hover {
+        animation-play-state: paused;
+      }
+      .ticker-group {
+        display: flex;
+        flex-shrink: 0;
+      }
+      .ticker span {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 13px;
+        color: var(--text-faint);
+        padding: 0 26px;
+        display: flex;
+        align-items: center;
+        gap: 26px;
+        white-space: nowrap;
+      }
+      .ticker span::after {
+        content: "◆";
+        color: var(--accent);
+        font-size: 8px;
+      }
+      @keyframes scroll-left {
+        from {
+          transform: translateX(0);
+        }
+        to {
+          transform: translateX(-50%);
+        }
+      }
+
+      /* ============================= STATS ============================= */
+      .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 1px;
+        background: var(--border);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-m);
+        overflow: hidden;
+      }
+      .stat-cell {
+        background: var(--surface);
+        padding: 34px 26px;
+      }
+      .stat-num {
+        font-family: "Space Grotesk", sans-serif;
+        font-size: 2.6rem;
+        font-weight: 700;
+        color: var(--text);
+        display: flex;
+        align-items: baseline;
+        gap: 2px;
+      }
+      .stat-num .u {
+        font-size: 1.5rem;
+        color: var(--accent);
+      }
+      .stat-cap {
+        color: var(--text-dim);
+        font-size: 13.5px;
+        margin-top: 8px;
+        line-height: 1.5;
+      }
+      @media (max-width: 780px) {
+        .stats-grid {
+          grid-template-columns: 1fr 1fr;
+        }
+      }
+
+      /* ============================= SECTION HEADS ============================= */
+      .sec-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-end;
+        margin-bottom: 56px;
+        gap: 20px;
+        flex-wrap: wrap;
+      }
+      .sec-title {
+        font-size: clamp(1.8rem, 3.4vw, 2.5rem);
+      }
+      .sec-desc {
+        color: var(--text-dim);
+        max-width: 380px;
+        font-size: 15px;
+      }
+
+      /* ============================= TIMELINE ============================= */
+      .timeline {
+        position: relative;
+        padding-left: 4px;
+      }
+      .timeline::before {
+        content: "";
+        position: absolute;
+        left: 19px;
+        top: 8px;
+        bottom: 8px;
+        width: 1px;
+        background: linear-gradient(var(--accent), var(--border) 90%);
+      }
+      .t-item {
+        position: relative;
+        padding-left: 64px;
+        margin-bottom: 56px;
+      }
+      .t-item:last-child {
+        margin-bottom: 0;
+      }
+      .t-node {
+        position: absolute;
+        left: 10px;
+        top: 4px;
+        width: 20px;
+        height: 20px;
+        border-radius: 50%;
+        background: var(--bg);
+        border: 2px solid var(--accent);
+        z-index: 2;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .t-node::after {
+        content: "";
+        width: 8px;
+        height: 8px;
+        background: var(--accent);
+        border-radius: 50%;
+      }
+      .t-date {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 12.5px;
+        color: var(--accent);
+        letter-spacing: 0.05em;
+        margin-bottom: 6px;
+        display: block;
+      }
+      .t-role {
+        font-size: 22px;
+        margin-bottom: 2px;
+      }
+      .t-company {
+        color: var(--text-dim);
+        font-size: 14.5px;
+        margin-bottom: 18px;
+        display: block;
+      }
+      .t-bullets {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+      .t-bullets li {
+        position: relative;
+        padding-left: 20px;
+        color: var(--text-dim);
+        font-size: 15px;
+        line-height: 1.65;
+      }
+      .t-bullets li::before {
+        content: "▸";
+        position: absolute;
+        left: 0;
+        color: var(--accent-teal);
+        font-size: 13px;
+      }
+      .t-bullets strong {
+        color: var(--text);
+        font-weight: 600;
+      }
+      .t-tags {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+        margin-top: 18px;
+      }
+      .tag {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 11.5px;
+        padding: 5px 10px;
+        border-radius: 6px;
+        border: 1px solid var(--border-strong);
+        color: var(--text-dim);
+        background: var(--surface);
+      }
+
+      /* ============================= PROJECTS ============================= */
+      .proj-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 24px;
+      }
+      @media (max-width: 980px) {
+        .proj-grid {
+          grid-template-columns: 1fr 1fr;
+        }
+      }
+      @media (max-width: 680px) {
+        .proj-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      .proj-card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-m);
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        cursor: pointer;
+        transition:
+          transform 0.35s var(--ease),
+          border-color 0.3s,
+          box-shadow 0.35s;
+        transform-style: preserve-3d;
+      }
+      .proj-card:hover {
+        border-color: var(--border-strong);
+        box-shadow: var(--shadow);
+        transform: translateY(-6px);
+      }
+      .proj-thumb {
+        height: 168px;
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-bottom: 1px solid var(--border);
+        background:
+          radial-gradient(
+            circle at 30% 20%,
+            color-mix(in srgb, var(--accent) 22%, transparent),
+            transparent 60%
+          ),
+          var(--bg-alt);
+      }
+      .proj-thumb .winbar {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 28px;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        padding: 0 12px;
+        border-bottom: 1px solid var(--border);
+      }
+      .winbar i {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: var(--text-faint);
+        opacity: 0.5;
+      }
+      .proj-body {
+        padding: 22px 24px 26px;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        flex: 1;
+      }
+      .proj-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 10px;
+      }
+      .proj-name {
+        font-size: 19px;
+      }
+      .proj-badge {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 10px;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        padding: 4px 8px;
+        border-radius: 6px;
+        white-space: nowrap;
+      }
+      .badge-featured {
+        background: color-mix(in srgb, var(--accent) 16%, transparent);
+        color: var(--accent);
+      }
+      .badge-repo {
+        background: color-mix(in srgb, var(--accent-2) 16%, transparent);
+        color: var(--accent-2);
+      }
+      .proj-desc {
+        color: var(--text-dim);
+        font-size: 14.5px;
+        line-height: 1.6;
+        flex: 1;
+      }
+      .proj-tags {
+        display: flex;
+        gap: 6px;
+        flex-wrap: wrap;
+      }
+      .proj-link {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 13.5px;
+        font-weight: 600;
+        color: var(--text);
+        margin-top: 6px;
+        padding-top: 14px;
+        border-top: 1px solid var(--border);
+      }
+      .proj-link svg {
+        transition: transform 0.25s var(--ease);
+      }
+      .proj-card:hover .proj-link svg {
+        transform: translate(3px, -3px);
+      }
+      .more-repos {
+        text-align: center;
+        margin-top: 36px;
+      }
+
+      /* ============================= SKILLS ============================= */
+      .tab-row {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+        margin-bottom: 44px;
+        border-bottom: 1px solid var(--border);
+        padding-bottom: 0;
+      }
+      .tab-btn {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 12.5px;
+        letter-spacing: 0.04em;
+        color: var(--text-dim);
+        background: none;
+        border: none;
+        cursor: pointer;
+        padding: 12px 6px;
+        margin-right: 22px;
+        position: relative;
+        transition: color 0.2s;
+      }
+      .tab-btn::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: -1px;
+        height: 2px;
+        background: var(--accent);
+        transform: scaleX(0);
+        transform-origin: left;
+        transition: transform 0.3s var(--ease);
+      }
+      .tab-btn:hover {
+        color: var(--text);
+      }
+      .tab-btn.active {
+        color: var(--text);
+      }
+      .tab-btn.active::after {
+        transform: scaleX(1);
+      }
+
+      .tab-panel {
+        display: none;
+      }
+      .tab-panel.active {
+        display: block;
+        animation: fadein 0.45s var(--ease);
+      }
+      @keyframes fadein {
+        from {
+          opacity: 0;
+          transform: translateY(10px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .logo-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(108px, 1fr));
+        gap: 22px 16px;
+      }
+      .logo-item {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 12px;
+        text-align: center;
+      }
+      .logo-tile {
+        width: 74px;
+        height: 74px;
+        border-radius: 20px;
+        background: linear-gradient(150deg, var(--surface-2), var(--surface));
+        border: 1px solid var(--border-strong);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: relative;
+        transform-style: preserve-3d;
+        box-shadow:
+          0 10px 22px -12px rgba(0, 0, 0, 0.35),
+          inset 0 1px 0 rgba(255, 255, 255, 0.05);
+        transition:
+          transform 0.3s var(--ease),
+          border-color 0.3s;
+      }
+      .logo-item:hover .logo-tile {
+        transform: translateY(-4px);
+        border-color: var(--border-strong);
+        box-shadow:
+          0 14px 26px -12px rgba(0, 0, 0, 0.4),
+          inset 0 1px 0 rgba(255, 255, 255, 0.07);
+      }
+      .logo-tile img {
+        width: 32px;
+        height: 32px;
+      }
+      .logo-tile svg {
+        width: 30px;
+        height: 30px;
+      }
+      .logo-label {
+        font-size: 12.5px;
+        color: var(--text-dim);
+        font-weight: 500;
+        line-height: 1.3;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .logo-tile,
+        .logo-item:hover .logo-tile {
+          transition: none;
+          transform: none;
+        }
+      }
+
+      /* ============================= EDUCATION ============================= */
+      .edu-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 24px;
+      }
+      @media (max-width: 700px) {
+        .edu-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+      .edu-card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-m);
+        padding: 28px;
+        position: relative;
+        overflow: hidden;
+      }
+      .edu-card::before {
+        content: "";
+        position: absolute;
+        top: -40px;
+        right: -40px;
+        width: 120px;
+        height: 120px;
+        border-radius: 50%;
+        background: radial-gradient(circle, var(--glow), transparent 70%);
+      }
+      .edu-deg {
+        font-size: 19px;
+        margin-bottom: 6px;
+      }
+      .edu-school {
+        color: var(--accent);
+        font-size: 14.5px;
+        font-weight: 600;
+        margin-bottom: 4px;
+        display: block;
+      }
+      .edu-date {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 12.5px;
+        color: var(--text-faint);
+      }
+
+      /* ============================= CONTACT ============================= */
+      .contact-box {
+        background: linear-gradient(155deg, var(--surface), var(--surface-2));
+        border: 1px solid var(--border);
+        border-radius: var(--radius-l);
+        padding: 64px 48px;
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+      }
+      @media (max-width: 640px) {
+        .contact-box {
+          padding: 44px 24px;
+        }
+      }
+      .contact-box::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(
+          circle at 50% 0%,
+          var(--glow),
+          transparent 60%
+        );
+        pointer-events: none;
+      }
+      .contact-title {
+        font-size: clamp(1.9rem, 4vw, 3rem);
+        margin-bottom: 16px;
+        position: relative;
+      }
+      .contact-sub {
+        color: var(--text-dim);
+        max-width: 480px;
+        margin: 0 auto 34px;
+        position: relative;
+      }
+      .contact-actions {
+        display: flex;
+        gap: 14px;
+        justify-content: center;
+        flex-wrap: wrap;
+        position: relative;
+        margin-bottom: 40px;
+      }
+      .contact-links {
+        display: flex;
+        gap: 16px;
+        justify-content: center;
+        flex-wrap: wrap;
+        position: relative;
+      }
+      .contact-links a,
+      .contact-links span {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 13.5px;
+        color: var(--text-dim);
+        padding: 9px 16px;
+        border-radius: 20px;
+        border: 1px solid var(--border-strong);
+        transition:
+          color 0.2s,
+          border-color 0.2s;
+      }
+      .contact-links a:hover {
+        color: var(--accent);
+        border-color: var(--accent);
+      }
+
+      footer {
+        padding: 36px 0 50px;
+        text-align: center;
+        color: var(--text-faint);
+        font-size: 13px;
+      }
+
+      /* reveal on scroll */
+      .reveal {
+        opacity: 0;
+        transform: translateY(28px);
+        transition:
+          opacity 0.7s var(--ease),
+          transform 0.7s var(--ease);
+      }
+      .reveal.in {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="grid-field" aria-hidden="true"></div>
+    <div class="orb orb-a" aria-hidden="true"></div>
+    <div class="orb orb-b" aria-hidden="true"></div>
+    <div class="orb orb-c" aria-hidden="true"></div>
+
+    <header>
+      <div class="wrap nav">
+        <a href="#top" class="logo"
+          ><span class="logo-mark"
+            ><img
+              src="data:image/jpeg;base64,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"
+              alt="Saloni Mathure"
+              onerror="
+                this.style.display = 'none';
+                this.parentElement.textContent = 'SM';
+                this.parentElement.style.color = '#fff';
+                this.parentElement.style.fontWeight = '700';
+                this.parentElement.style.fontSize = '14px';
+                this.parentElement.style.fontFamily =
+                  'Space Grotesk,sans-serif';
+              "
+          /></span>
+          Saloni Mathure</a
+        >
+        <nav class="nav-links">
+          <a href="#experience">Experience</a>
+          <a href="#projects">Projects</a>
+          <a href="#skills">Skills</a>
+          <a href="#education">Education</a>
+          <a href="#contact">Contact</a>
+        </nav>
+        <div class="nav-right">
+          <button
+            class="icon-btn"
+            id="themeToggle"
+            aria-label="Toggle dark and light mode"
+          >
+            <svg
+              id="iconMoon"
+              width="17"
+              height="17"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z" />
+            </svg>
+          </button>
+          <a class="btn btn-primary" href="#contact">Say Hello</a>
+          <button
+            class="icon-btn hamburger"
+            id="menuToggle"
+            aria-label="Open menu"
+          >
+            <svg
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <path d="M3 12h18M3 6h18M3 18h18" />
+            </svg>
+          </button>
+        </div>
+      </div>
+      <div class="mobile-menu" id="mobileMenu">
+        <a href="#experience">Experience</a>
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
+        <a href="#education">Education</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </header>
+
+    <main id="top">
+      <!-- ============ HERO ============ -->
+      <section class="hero">
+        <div class="wrap hero-grid">
+          <div class="reveal in">
+            <span class="eyebrow"
+              >Software Engineer · Full-Stack &amp; Cloud</span
+            >
+            <h1 class="hero-title">
+              Hi, I'm Saloni<br /><span class="grad"
+                >I build systems that scale.</span
+              >
+            </h1>
+            <p class="hero-sub">
+              Full-stack &amp; cloud engineer working across React/Next.js
+              frontends, Node.js services, and AWS infrastructure, with hands-on
+              experience wiring LLMs and automation into real production
+              pipelines.
+            </p>
+            <div class="hero-cta">
+              <a href="#projects" class="btn btn-primary"
+                >View Projects
+                <svg
+                  width="15"
+                  height="15"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.5"
+                >
+                  <path d="M5 12h14M13 6l6 6-6 6" />
+                </svg>
+              </a>
+              <a
+                href="https://github.com/salonimathure20"
+                target="_blank"
+                rel="noopener"
+                class="btn btn-ghost"
+                >GitHub Profile</a
+              >
+            </div>
+            <div class="hero-meta">
+              <span
+                ><i class="dot-live"></i> Boston, MA · Open to relocate</span
+              >
+              <span
+                >MS Software Engineering Systems, Northeastern · Dec 2026</span
+              >
+            </div>
+          </div>
+
+          <div class="stack-scene reveal in" aria-hidden="true">
+            <div class="stack" id="heroStack">
+              <div class="layer layer-cloud">
+                <span class="lbl">Cloud Layer</span
+                ><span class="stk">AWS · Docker · Kubernetes · Terraform</span>
+              </div>
+              <div class="layer layer-data">
+                <span class="lbl">Data Layer</span
+                ><span class="stk">MongoDB · PostgreSQL · Kafka</span>
+              </div>
+              <div class="layer layer-service">
+                <span class="lbl">Service Layer</span
+                ><span class="stk">Node.js · gRPC · WebSockets</span>
+              </div>
+              <div class="layer layer-ui">
+                <span class="lbl">UI Layer</span
+                ><span class="stk">React · Next.js · Flutter</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="ticker-wrap" aria-hidden="true">
+        <div class="ticker" id="ticker">
+          <div class="ticker-group">
+            <span>REACT.JS</span><span>NEXT.JS</span><span>NODE.JS</span
+            ><span>TYPESCRIPT</span><span>AWS</span><span>KUBERNETES</span
+            ><span>DOCKER</span><span>TERRAFORM</span><span>KAFKA</span
+            ><span>GRPC</span><span>MONGODB</span><span>POSTGRESQL</span
+            ><span>FLUTTER</span><span>REACT NATIVE</span>
+          </div>
+          <div class="ticker-group">
+            <span>REACT.JS</span><span>NEXT.JS</span><span>NODE.JS</span
+            ><span>TYPESCRIPT</span><span>AWS</span><span>KUBERNETES</span
+            ><span>DOCKER</span><span>TERRAFORM</span><span>KAFKA</span
+            ><span>GRPC</span><span>MONGODB</span><span>POSTGRESQL</span
+            ><span>FLUTTER</span><span>REACT NATIVE</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- ============ STATS ============ -->
+      <section style="padding-top: 80px">
+        <div class="wrap reveal">
+          <div class="stats-grid">
+            <div class="stat-cell">
+              <div class="stat-num">5<span class="u">×</span></div>
+              <div class="stat-cap">
+                Performance &amp; scalability gain shipping a v5.0 platform
+                migration to Next.js
+              </div>
+            </div>
+            <div class="stat-cell">
+              <div class="stat-num">40<span class="u">%</span></div>
+              <div class="stat-cap">
+                MTTR reduction from a custom OpenTelemetry + AWS X-Ray tracing
+                framework
+              </div>
+            </div>
+            <div class="stat-cell">
+              <div class="stat-num">44</div>
+              <div class="stat-cap">
+                REST APIs shipped for a HIPAA-sensitive healthcare referral
+                platform
+              </div>
+            </div>
+            <div class="stat-cell">
+              <div class="stat-num">1<span class="u">M+</span></div>
+              <div class="stat-cap">
+                Active users on a banking frontend redesigned for usability
+                &amp; performance
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ EXPERIENCE ============ -->
+      <section id="experience">
+        <div class="wrap">
+          <div class="sec-head reveal">
+            <div>
+              <span class="eyebrow">Work Experience</span>
+              <h2 class="sec-title" style="margin-top: 14px">
+                Where I've built things
+              </h2>
+            </div>
+            <p class="sec-desc">
+              Five years across a Mumbai low-code startup and a Boston fintech,
+              shipping frontend, backend, and cloud infrastructure end to end.
+            </p>
+          </div>
+
+          <div class="timeline">
+            <div class="t-item reveal">
+              <div class="t-node"></div>
+              <span class="t-date">MAY 2025 - DEC 2025</span>
+              <h3 class="t-role">Software Engineer Co-op</h3>
+              <span class="t-company">TradeSun, Inc. · Boston, MA</span>
+              <ul class="t-bullets">
+                <li>
+                  Led the migration from Angular 8 to Next.js for the platform's
+                  v5.0 release, shipping <strong>10+ features</strong> and a
+                  <strong>5× improvement</strong> in performance and
+                  scalability.
+                </li>
+                <li>
+                  Architected an OpenTelemetry + AWS X-Ray observability
+                  framework across <strong>100+ Lambda functions</strong>, with
+                  custom trace propagation that cut MTTR by
+                  <strong>40%</strong>.
+                </li>
+                <li>
+                  Built an automated design-to-code pipeline on the Figma MCP
+                  Server SDK, cutting design-to-dev handoff time by
+                  <strong>70%</strong> at <strong>95%+ CSS accuracy</strong>.
+                </li>
+                <li>
+                  Fine-tuned LLMs and layered in rule-based compliance checks on
+                  an AWS Textract document pipeline, powering risk and
+                  compliance screening for banking clients.
+                </li>
+              </ul>
+              <div class="t-tags">
+                <span class="tag">Next.js</span
+                ><span class="tag">AWS Lambda</span
+                ><span class="tag">OpenTelemetry</span
+                ><span class="tag">Figma MCP</span
+                ><span class="tag">AWS Textract</span>
+              </div>
+            </div>
+
+            <div class="t-item reveal">
+              <div class="t-node"></div>
+              <span class="t-date">DEC 2019 - APR 2024</span>
+              <h3 class="t-role">
+                Full Stack Developer &amp; Core Team Member
+              </h3>
+              <span class="t-company">HeadStrait Software · Mumbai, IN</span>
+              <ul class="t-bullets">
+                <li>
+                  Core contributor to <strong>Seyy</strong>, a low-code platform
+                  generating frontend code across multiple frameworks from
+                  user-defined configuration, driving a
+                  <strong>90% cost reduction</strong> and
+                  <strong>10× productivity</strong> gain for clients.
+                </li>
+                <li>
+                  Shipped <strong>20+ features</strong> and built Kafka-based
+                  event-driven services to automate code generation across
+                  Swift, React, React Native, Flutter, and .NET.
+                </li>
+                <li>
+                  Built Java backend services for onboarding &amp; KYC workflows
+                  for a <strong>$75B global fintech</strong> entering the Indian
+                  market.
+                </li>
+                <li>
+                  Redesigned the frontend for a small finance bank, improving
+                  usability and performance for
+                  <strong>1M+ active users</strong>.
+                </li>
+                <li>
+                  Built and maintained
+                  <strong>44 REST APIs</strong> (Node.js/TypeScript) for a
+                  referral-based healthcare platform, including FHIR-compliant
+                  endpoints, EHR/EMR integrations, and HIPAA-sensitive consent
+                  management.
+                </li>
+              </ul>
+              <div class="t-tags">
+                <span class="tag">Node.js</span><span class="tag">Kafka</span
+                ><span class="tag">Java</span><span class="tag">FHIR</span
+                ><span class="tag">React Native</span
+                ><span class="tag">Flutter</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ PROJECTS ============ -->
+      <section id="projects">
+        <div class="wrap">
+          <div class="sec-head reveal">
+            <div>
+              <span class="eyebrow">Selected Work</span>
+              <h2 class="sec-title" style="margin-top: 14px">
+                Projects on GitHub
+              </h2>
+            </div>
+            <p class="sec-desc">
+              Every card below links straight to the live repository. Click
+              through to read the code.
+            </p>
+          </div>
+
+          <div class="proj-grid">
+            <!-- CodeBuddies -->
+            <a
+              class="proj-card reveal"
+              href="https://github.com/salonimathure20/codebuddies-ai"
+              target="_blank"
+              rel="noopener"
+            >
+              <div class="proj-thumb">
+                <div class="winbar"><i></i><i></i><i></i></div>
+                <svg width="120" height="100" viewBox="0 0 120 100" fill="none">
+                  <rect
+                    x="8"
+                    y="26"
+                    width="48"
+                    height="34"
+                    rx="6"
+                    stroke="var(--accent)"
+                    stroke-width="2"
+                    fill="none"
+                  />
+                  <rect
+                    x="64"
+                    y="14"
+                    width="48"
+                    height="34"
+                    rx="6"
+                    stroke="var(--accent-teal)"
+                    stroke-width="2"
+                    fill="none"
+                  />
+                  <circle cx="32" cy="43" r="3" fill="var(--accent)" />
+                  <circle cx="88" cy="31" r="3" fill="var(--accent-teal)" />
+                  <path
+                    d="M20 76h30M20 84h44M20 92h20"
+                    stroke="var(--text-faint)"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                  />
+                  <path
+                    d="M58 40l4 4-4 4M92 62l-4-4 4-4"
+                    stroke="var(--accent-2)"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </div>
+              <div class="proj-body">
+                <div class="proj-top">
+                  <h3 class="proj-name">CodeBuddies</h3>
+                  <span class="proj-badge badge-featured">Featured</span>
+                </div>
+                <p class="proj-desc">
+                  Real-time pair-programming platform: WebRTC video, a Monaco
+                  collaborative editor, JWT/RBAC auth, Stripe billing, and a
+                  Claude-powered AI pairing agent for live code explanations.
+                </p>
+                <div class="proj-tags">
+                  <span class="tag">React</span><span class="tag">Node.js</span
+                  ><span class="tag">WebRTC</span
+                  ><span class="tag">MongoDB</span>
+                </div>
+                <div class="proj-link">
+                  <svg
+                    width="15"
+                    height="15"
+                    viewBox="0 0 24 24"
+                    fill="currentColor"
+                  >
+                    <path
+                      d="M12 2C6.48 2 2 6.58 2 12.25c0 4.53 2.87 8.37 6.84 9.73.5.1.68-.22.68-.49 0-.24-.01-.87-.01-1.71-2.78.62-3.37-1.36-3.37-1.36-.45-1.18-1.11-1.49-1.11-1.49-.91-.64.07-.63.07-.63 1 .07 1.53 1.05 1.53 1.05.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.06 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.31.1-2.72 0 0 .84-.28 2.75 1.05a9.3 9.3 0 015 0c1.91-1.33 2.75-1.05 2.75-1.05.55 1.41.2 2.46.1 2.72.64.72 1.03 1.63 1.03 2.75 0 3.93-2.34 4.79-4.57 5.05.36.32.68.94.68 1.9 0 1.37-.01 2.47-.01 2.81 0 .27.18.6.69.49A10.26 10.26 0 0022 12.25C22 6.58 17.52 2 12 2z"
+                    />
+                  </svg>
+                  View repository
+                </div>
+              </div>
+            </a>
+
+            <!-- Cloud Infra -->
+            <a
+              class="proj-card reveal"
+              href="https://github.com/salonimathure20"
+              target="_blank"
+              rel="noopener"
+            >
+              <div class="proj-thumb">
+                <div class="winbar"><i></i><i></i><i></i></div>
+                <svg width="120" height="100" viewBox="0 0 120 100" fill="none">
+                  <circle
+                    cx="60"
+                    cy="20"
+                    r="8"
+                    stroke="var(--accent-2)"
+                    stroke-width="2"
+                  />
+                  <circle
+                    cx="24"
+                    cy="60"
+                    r="8"
+                    stroke="var(--accent)"
+                    stroke-width="2"
+                  />
+                  <circle
+                    cx="96"
+                    cy="60"
+                    r="8"
+                    stroke="var(--accent-teal)"
+                    stroke-width="2"
+                  />
+                  <circle
+                    cx="60"
+                    cy="86"
+                    r="6"
+                    stroke="var(--text-faint)"
+                    stroke-width="2"
+                  />
+                  <path
+                    d="M56 26l-26 28M64 26l26 28M32 66l22 15M88 66l-22 15"
+                    stroke="var(--border-strong)"
+                    stroke-width="1.6"
+                  />
+                </svg>
+              </div>
+              <div class="proj-body">
+                <div class="proj-top">
+                  <h3 class="proj-name">Cloud Infrastructure Automation</h3>
+                  <span class="proj-badge badge-featured">Featured</span>
+                </div>
+                <p class="proj-desc">
+                  Secure, scalable AWS infrastructure provisioned end to end
+                  with Terraform (VPC, EC2, RDS, and S3), with a GitHub Actions
+                  + Packer CI/CD pipeline and CloudWatch observability.
+                </p>
+                <div class="proj-tags">
+                  <span class="tag">Terraform</span><span class="tag">AWS</span
+                  ><span class="tag">GitHub Actions</span
+                  ><span class="tag">Packer</span>
+                </div>
+                <div class="proj-link">
+                  <svg
+                    width="15"
+                    height="15"
+                    viewBox="0 0 24 24"
+                    fill="currentColor"
+                  >
+                    <path
+                      d="M12 2C6.48 2 2 6.58 2 12.25c0 4.53 2.87 8.37 6.84 9.73.5.1.68-.22.68-.49 0-.24-.01-.87-.01-1.71-2.78.62-3.37-1.36-3.37-1.36-.45-1.18-1.11-1.49-1.11-1.49-.91-.64.07-.63.07-.63 1 .07 1.53 1.05 1.53 1.05.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.06 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.31.1-2.72 0 0 .84-.28 2.75 1.05a9.3 9.3 0 015 0c1.91-1.33 2.75-1.05 2.75-1.05.55 1.41.2 2.46.1 2.72.64.72 1.03 1.63 1.03 2.75 0 3.93-2.34 4.79-4.57 5.05.36.32.68.94.68 1.9 0 1.37-.01 2.47-.01 2.81 0 .27.18.6.69.49A10.26 10.26 0 0022 12.25C22 6.58 17.52 2 12 2z"
+                    />
+                  </svg>
+                  Browse on GitHub
+                </div>
+              </div>
+            </a>
+
+            <!-- apex-os bonus -->
+            <a
+              class="proj-card reveal"
+              href="https://github.com/salonimathure20/apex-os"
+              target="_blank"
+              rel="noopener"
+            >
+              <div class="proj-thumb">
+                <div class="winbar"><i></i><i></i><i></i></div>
+                <svg width="120" height="100" viewBox="0 0 120 100" fill="none">
+                  <rect
+                    x="18"
+                    y="18"
+                    width="84"
+                    height="64"
+                    rx="4"
+                    stroke="var(--text-faint)"
+                    stroke-width="2"
+                  />
+                  <path
+                    d="M28 34h20M28 44h34M28 54h14M28 64h26"
+                    stroke="var(--accent)"
+                    stroke-width="3"
+                    stroke-linecap="round"
+                  />
+                  <rect
+                    x="70"
+                    y="60"
+                    width="20"
+                    height="10"
+                    rx="2"
+                    stroke="var(--accent-2)"
+                    stroke-width="2"
+                  />
+                </svg>
+              </div>
+              <div class="proj-body">
+                <div class="proj-top">
+                  <h3 class="proj-name">apex-os</h3>
+                  <span class="proj-badge badge-repo">From GitHub</span>
+                </div>
+                <p class="proj-desc">
+                  A bootable 16-bit operating system built entirely in x86
+                  assembly: a low-level systems side project exploring the layer
+                  beneath every framework above it.
+                </p>
+                <div class="proj-tags">
+                  <span class="tag">Assembly</span><span class="tag">x86</span
+                  ><span class="tag">Bootloader</span>
+                </div>
+                <div class="proj-link">
+                  <svg
+                    width="15"
+                    height="15"
+                    viewBox="0 0 24 24"
+                    fill="currentColor"
+                  >
+                    <path
+                      d="M12 2C6.48 2 2 6.58 2 12.25c0 4.53 2.87 8.37 6.84 9.73.5.1.68-.22.68-.49 0-.24-.01-.87-.01-1.71-2.78.62-3.37-1.36-3.37-1.36-.45-1.18-1.11-1.49-1.11-1.49-.91-.64.07-.63.07-.63 1 .07 1.53 1.05 1.53 1.05.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.06 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.31.1-2.72 0 0 .84-.28 2.75 1.05a9.3 9.3 0 015 0c1.91-1.33 2.75-1.05 2.75-1.05.55 1.41.2 2.46.1 2.72.64.72 1.03 1.63 1.03 2.75 0 3.93-2.34 4.79-4.57 5.05.36.32.68.94.68 1.9 0 1.37-.01 2.47-.01 2.81 0 .27.18.6.69.49A10.26 10.26 0 0022 12.25C22 6.58 17.52 2 12 2z"
+                    />
+                  </svg>
+                  View repository
+                </div>
+              </div>
+            </a>
+          </div>
+
+          <div class="more-repos reveal">
+            <a
+              class="btn btn-ghost"
+              href="https://github.com/salonimathure20?tab=repositories"
+              target="_blank"
+              rel="noopener"
+              >See all repositories on GitHub →</a
+            >
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ SKILLS ============ -->
+      <section id="skills">
+        <div class="wrap">
+          <div class="sec-head reveal">
+            <div>
+              <span class="eyebrow">Toolbox</span>
+              <h2 class="sec-title" style="margin-top: 14px">
+                Technical skills
+              </h2>
+            </div>
+            <p class="sec-desc">
+              Full-stack, mobile, and cloud, with a focus on systems that hold
+              up in production.
+            </p>
+          </div>
+
+          <div class="tab-row reveal" role="tablist">
+            <button class="tab-btn active" data-tab="languages">
+              Languages
+            </button>
+            <button class="tab-btn" data-tab="frameworks">Frameworks</button>
+            <button class="tab-btn" data-tab="data">
+              Data &amp; Messaging
+            </button>
+            <button class="tab-btn" data-tab="cloud">Cloud &amp; DevOps</button>
+            <button class="tab-btn" data-tab="testing">Testing</button>
+            <button class="tab-btn" data-tab="practices">Practices</button>
+          </div>
+
+          <!-- Languages -->
+          <div class="tab-panel active" id="panel-languages">
+            <div class="logo-grid">
+              <div class="logo-item">
+                <div class="logo-tile">
+                  <svg viewBox="0 0 24 24">
+                    <rect
+                      x="1"
+                      y="1"
+                      width="22"
+                      height="22"
+                      rx="5"
+                      fill="#3178C6"
+                    />
+                    <text
+                      x="12"
+                      y="16.3"
+                      font-family="Arial"
+                      font-weight="700"
+                      font-size="10"
+                      fill="#fff"
+                      text-anchor="middle"
+                    >
+                      TS
+                    </text>
+                  </svg>
+                </div>
+                <span class="logo-label">TypeScript</span>
+              </div>
+              <div class="logo-item">
+                <div class="logo-tile">
+                  <svg viewBox="0 0 24 24">
+                    <rect
+                      x="1"
+                      y="1"
+                      width="22"
+                      height="22"
+                      rx="5"
+                      fill="#F7DF1E"
+                    />
+                    <text
+                      x="12"
+                      y="16.3"
+                      font-family="Arial"
+                      font-weight="700"
+                      font-size="10"
+                      fill="#222"
+                      text-anchor="middle"
+                    >
+                      JS
+                    </text>
+                  </svg>
+                </div>
+                <span class="logo-label">JavaScript</span>
+              </div>
+              <div class="logo-item">
+                <div class="logo-tile">
+                  <svg viewBox="0 0 24 24">
+                    <path
+                      d="M12.5 2.2c-1.7 0-3.3.15-4 .3-1 .2-1.15.7-1.15 1.55v1.65h4.15v.55H5.6c-.85 0-1.6.5-1.85 1.5-.28 1.1-.3 1.6-.3 2.8 0 1.24.02 1.68.3 2.8.2.85.72 1.5 1.57 1.5h1.02v-1.5c0-.98.85-1.85 1.85-1.85h4.15c.85 0 1.5-.7 1.5-1.55V4.5c0-.83-.7-1.45-1.5-1.6-.7-.13-1.5-.7-2.24-.7z"
+                      fill="#3776AB"
+                    />
+                    <circle cx="8.4" cy="4.3" r=".65" fill="#fff" />
+                    <path
+                      d="M11.5 21.8c1.7 0 3.3-.15 4-.3 1-.2 1.15-.7 1.15-1.55v-1.65h-4.15v-.55h5.9c.85 0 1.6-.5 1.85-1.5.28-1.1.3-1.6.3-2.8 0-1.24-.02-1.68-.3-2.8-.2-.85-.72-1.5-1.57-1.5h-1.02v1.5c0 .98-.85 1.85-1.85 1.85H11.6c-.85 0-1.5.7-1.5 1.55v3.9c0 .83.7 1.45 1.5 1.6.7.13 1.5.7 2.24.7z"
+                      fill="#FFD43B"
+                    />
+                    <circle cx="15.6" cy="19.7" r=".65" fill="#2b2b2b" />
+                  </svg>
+                </div>
+                <span class="logo-label">Python</span>
+              </div>
+              <div class="logo-item">
+                <div class="logo-tile">
+                  <svg viewBox="0 0 24 24">
+                    <path d="M3 12L12 3h6l-9 9 9 9H12z" fill="#00B4F1" />
+                    <path d="M9 18l6-6h3l-6 6z" fill="#00579E" />
+                  </svg>
+                </div>
+                <span class="logo-label">Dart</span>
+              </div>
+              <div class="logo-item">
+                <div
+                  class="logo-tile"
+                  style="--tg: rgba(231, 111, 0, 0.4); color: #e76f00"
+                >
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path d="M4 10h13v4a5 5 0 01-5 5H9a5 5 0 01-5-5v-4z" />
+                    <path d="M17 11h1.5a2.5 2.5 0 010 5H17" />
+                    <path d="M8 3c-.5 1 .5 1.5 0 2.5M12 3c-.5 1 .5 1.5 0 2.5" />
+                  </svg>
+                </div>
+                <span class="logo-label">Java</span>
+              </div>
+              <div class="logo-item">
+                <div class="logo-tile">
+                  <svg viewBox="0 0 24 24">
+                    <path
+                      d="M4 6c5-2.5 11-2.3 15 1.3-3.5-.5-7-.2-10 1.4 3 .1 6.5.9 9 3-4-.7-7.7-.3-10.6 1.5 2.7.4 5.6 1.5 7.6 3.3-5 .3-10.4-1.6-13-5.8 1.2.5 2.5.9 3.8 1C4 10.3 3.3 8.1 4 6z"
+                      fill="#F05138"
+                    />
+                  </svg>
+                </div>
+                <span class="logo-label">Swift</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Frameworks -->
+          <div class="tab-panel" id="panel-frameworks">
+            <div class="logo-grid">
+              <div class="logo-item">
+                <div class="logo-tile">
+                  <svg viewBox="0 0 24 24">
+                    <circle
+                      cx="12"
+                      cy="6.5"
+                      r="2.3"
+                      fill="none"
+                      stroke="#61DAFB"
+                      stroke-width="1.6"
+                    />
+                    <ellipse
+                      cx="12"
+                      cy="12"
+                      rx="10"
+                      ry="4.2"
+                      fill="none"
+                      stroke="#61DAFB"
+                      stroke-width="1.3"
+                    />
+                    <ellipse
+                      cx="12"
+                      cy="12"
+                      rx="10"
+                      ry="4.2"
+                      fill="none"
+                      stroke="#61DAFB"
+                      stroke-width="1.3"
+                      transform="rotate(60 12 12)"
+                    />
+                    <ellipse
+                      cx="12"
+                      cy="12"
+                      rx="10"
+                      ry="4.2"
+                      fill="none"
+                      stroke="#61DAFB"
+                      stroke-width="1.3"
+                      transform="rotate(120 12 12)"
+                    />
+                    <circle cx="12" cy="12" r="1.6" fill="#61DAFB" />
+                  </svg>
+                </div>
+                <span class="logo-label">React.js</span>
+              </div>
+              <div class="logo-item">
+                <div class="logo-tile">
+                  <svg viewBox="0 0 24 24">
+                    <circle
+                      cx="12"
+                      cy="6.5"
+                      r="2.3"
+                      fill="none"
+                      stroke="#61DAFB"
+                      stroke-width="1.6"
+                    />
+                    <ellipse
+                      cx="12"
+                      cy="12"
+                      rx="10"
+                      ry="4.2"
+                      fill="none"
+                      stroke="#61DAFB"
+                      stroke-width="1.3"
+                    />
+                    <ellipse
+                      cx="12"
+                      cy="12"
+                      rx="10"
+                      ry="4.2"
+                      fill="none"
+                      stroke="#61DAFB"
+                      stroke-width="1.3"
+                      transform="rotate(60 12 12)"
+                    />
+                    <ellipse
+                      cx="12"
+                      cy="12"
+                      rx="10"
+                      ry="4.2"
+                      fill="none"
+                      stroke="#61DAFB"
+                      stroke-width="1.3"
+                      transform="rotate(120 12 12)"
+                    />
+                    <circle cx="12" cy="12" r="1.6" fill="#61DAFB" />
+                  </svg>
+                </div>
+                <span class="logo-label">React Native</span>
+              </div>
+              <div class="logo-item">
+                <div class="logo-tile">
+                  <svg viewBox="0 0 24 24">
+                    <path
+                      d="M15 3l-4 4 2 2-6 6 2 2-4 4"
+                      fill="none"
+                      stroke="#02569B"
+                      stroke-width="2.2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                    <path d="M9 15l4 4h4l-6-6z" fill="#02569B" />
+                    <path d="M13 19l2 2h4l-4-4z" fill="#02569B" opacity=".55" />
+                  </svg>
+                </div>
+                <span class="logo-label">Flutter</span>
+              </div>
+              <div class="logo-item">
+                <div class="logo-tile">
+                  <svg viewBox="0 0 24 24">
+                    <polygon
+                      points="12,2 20.5,7 20.5,17 12,22 3.5,17 3.5,7"
+                      fill="none"
+                      stroke="#5FA04E"
+                      stroke-width="1.7"
+                    />
+                  </svg>
+                </div>
+                <span class="logo-label">Node.js</span>
+              </div>
+              <div class="logo-item">
+                <div class="logo-tile">
+                  <svg viewBox="0 0 24 24">
+                    <circle cx="12" cy="12" r="10" fill="#000" />
+                    <path
+                      d="M8 7v10l1.6-.1V9.6L15.5 17H17V7h-1.6v8.4L9.4 7z"
+                      fill="#fff"
+                    />
+                    <rect x="14.6" y="7" width="1.5" height="6" fill="#fff" />
+                  </svg>
+                </div>
+                <span class="logo-label">Next.js</span>
+              </div>
+              <div class="logo-item">
+                <div class="logo-tile">
+                  <svg viewBox="0 0 24 24">
+                    <path
+                      d="M12 2l9 3.2v6.3c0 5-3.6 8.6-9 10.5-5.4-1.9-9-5.5-9-10.5V5.2z"
+                      fill="none"
+                      stroke="#DD0031"
+                      stroke-width="1.5"
+                    />
+                    <path
+                      d="M12 5.5l5.2 12h-2l-1-2.5H9.8l-1 2.5h-2z"
+                      fill="#DD0031"
+                    />
+                    <path d="M12 8.3l-1.6 4h3.2z" fill="#0A0D13" />
+                  </svg>
+                </div>
+                <span class="logo-label">Angular.js</span>
+              </div>
+              <div class="logo-item">
+                <div class="logo-tile">
+                  <svg viewBox="0 0 24 24">
+                    <path
+                      d="M12 6c-3 0-4.8 1.5-5.5 4.5.9-1.5 2-2 3.5-1.7 1 .2 1.6.9 2.4 1.7 1.2 1.2 2.5 2.5 5.6 2.5 3 0 4.8-1.5 5.5-4.5-.9 1.5-2 2-3.5 1.7-1-.2-1.6-.9-2.4-1.7C16.4 7.3 15.1 6 12 6z"
+                      fill="#38BDF8"
+                    />
+                    <path
+                      d="M6.5 13.5c-3 0-4.8 1.5-5.5 4.5.9-1.5 2-2 3.5-1.7 1 .2 1.6.9 2.4 1.7 1.2 1.2 2.5 2.5 5.6 2.5 3 0 4.8-1.5 5.5-4.5-.9 1.5-2 2-3.5 1.7-1-.2-1.6-.9-2.4-1.7-1.2-1.2-2.5-2.5-5.6-2.5z"
+                      fill="#38BDF8"
+                      opacity=".65"
+                    />
+                  </svg>
+                </div>
+                <span class="logo-label">Tailwind CSS</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Data & Messaging -->
+          <div class="tab-panel" id="panel-data">
+            <div class="logo-grid">
+              <div class="logo-item">
+                <div class="logo-tile">
+                  <svg viewBox="0 0 24 24">
+                    <path
+                      d="M12 2c3.5 3.5 6 7.3 6 11a6 6 0 01-12 0c0-3.7 2.5-7.5 6-11z"
+                      fill="#4DB33D"
+                    />
+                    <path
+                      d="M12 4v16"
+                      stroke="#e8f5e9"
+                      stroke-width="1"
+                      opacity=".8"
+                    />
+                  </svg>
+                </div>
+                <span class="logo-label">MongoDB</span>
+              </div>
+              <div class="logo-item">
+                <div class="logo-tile">
+                  <svg viewBox="0 0 24 24">
+                    <rect
+                      x="1"
+                      y="1"
+                      width="22"
+                      height="22"
+                      rx="5"
+                      fill="#336791"
+                    />
+                    <text
+                      x="12"
+                      y="15.5"
+                      font-family="Arial"
+                      font-weight="700"
+                      font-size="8.5"
+                      fill="#fff"
+                      text-anchor="middle"
+                    >
+                      PG
+                    </text>
+                  </svg>
+                </div>
+                <span class="logo-label">PostgreSQL</span>
+              </div>
+              <div class="logo-item">
+                <div class="logo-tile">
+                  <svg viewBox="0 0 24 24">
+                    <text
+                      x="12"
+                      y="14.5"
+                      font-family="Arial"
+                      font-weight="700"
+                      font-size="5.6"
+                      fill="#F80000"
+                      text-anchor="middle"
+                      letter-spacing=".5"
+                    >
+                      ORACLE
+                    </text>
+                  </svg>
+                </div>
+                <span class="logo-label">OracleDB</span>
+              </div>
+              <div class="logo-item">
+                <div class="logo-tile">
+                  <svg viewBox="0 0 24 24">
+                    <line
+                      x1="6"
+                      y1="19"
+                      x2="18"
+                      y2="5"
+                      stroke="#EDEDED"
+                      stroke-width="1.4"
+                    />
+                    <circle cx="6" cy="19" r="2.1" fill="#EDEDED" />
+                    <circle cx="12" cy="12" r="2.1" fill="#EDEDED" />
+                    <circle cx="18" cy="5" r="2.1" fill="#EDEDED" />
+                  </svg>
+                </div>
+                <span class="logo-label">Kafka</span>
+              </div>
+              <div class="logo-item">
+                <div
+                  class="logo-tile"
+                  style="
+                    --tg: rgba(79, 214, 196, 0.4);
+                    color: var(--accent-teal);
+                  "
+                >
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path d="M9 3v5M15 3v5" />
+                    <path d="M6 8h12v3a6 6 0 01-6 6 6 6 0 01-6-6V8z" />
+                    <path d="M12 17v4" />
+                  </svg>
+                </div>
+                <span class="logo-label">WebSockets</span>
+              </div>
+              <div class="logo-item">
+                <div
+                  class="logo-tile"
+                  style="--tg: rgba(108, 140, 255, 0.4); color: var(--accent)"
+                >
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path d="M4 8a8 8 0 0113-5" />
+                    <path d="M14 2l3 1-1 3" />
+                    <path d="M20 16a8 8 0 01-13 5" />
+                    <path d="M10 22l-3-1 1-3" />
+                  </svg>
+                </div>
+                <span class="logo-label">gRPC</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Cloud & DevOps -->
+          <div class="tab-panel" id="panel-cloud">
+            <div class="logo-grid">
+              <div class="logo-item">
+                <div class="logo-tile">
+                  <svg viewBox="0 0 24 24">
+                    <text
+                      x="12"
+                      y="11.5"
+                      font-family="Arial"
+                      font-weight="700"
+                      font-size="8.5"
+                      fill="#FF9900"
+                      text-anchor="middle"
+                    >
+                      aws
+                    </text>
+                    <path
+                      d="M4 16.5c3 2 13 2 16 0"
+                      fill="none"
+                      stroke="#FF9900"
+                      stroke-width="1.3"
+                      stroke-linecap="round"
+                    />
+                    <path
+                      d="M18.7 15.2l1.8 1-1 1.8"
+                      fill="none"
+                      stroke="#FF9900"
+                      stroke-width="1.3"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                </div>
+                <span class="logo-label">AWS</span>
+              </div>
+              <div class="logo-item">
+                <div class="logo-tile">
+                  <svg viewBox="0 0 24 24">
+                    <path d="M12 3L4 18h6z" fill="#4285F4" />
+                    <path d="M12 3l8 15h-6z" fill="#EA4335" />
+                    <path d="M6.8 15l3.3-6 1.9 3.5-1.9 3.5z" fill="#FBBC05" />
+                    <path d="M12 15l1.9-3.5 3.3 6-3.2 0z" fill="#34A853" />
+                  </svg>
+                </div>
+                <span class="logo-label">GCP</span>
+              </div>
+              <div class="logo-item">
+                <div class="logo-tile">
+                  <svg viewBox="0 0 24 24">
+                    <path d="M9 3h5l-5.8 17H4z" fill="#0078D4" />
+                    <path
+                      d="M14.5 3L8 15.5l1 .1L20 15z"
+                      fill="#0078D4"
+                      opacity=".55"
+                    />
+                    <path d="M20 20L9.5 16.5 20 15z" fill="#0078D4" />
+                  </svg>
+                </div>
+                <span class="logo-label">Azure</span>
+              </div>
+              <div class="logo-item">
+                <div class="logo-tile">
+                  <svg viewBox="0 0 24 24">
+                    <rect x="2" y="10.5" width="3" height="3" fill="#2496ED" />
+                    <rect
+                      x="5.5"
+                      y="10.5"
+                      width="3"
+                      height="3"
+                      fill="#2496ED"
+                    />
+                    <rect x="9" y="10.5" width="3" height="3" fill="#2496ED" />
+                    <rect x="5.5" y="7" width="3" height="3" fill="#2496ED" />
+                    <rect x="9" y="7" width="3" height="3" fill="#2496ED" />
+                    <rect x="9" y="3.5" width="3" height="3" fill="#2496ED" />
+                    <path
+                      d="M1 13.5c0 4 2.8 6.5 7.5 6.5 6.5 0 10-3 11.3-8.2 1.6.1 2.9-1 2.9-1s-1-1.3-2.9-1c-.3-1.3-1.4-2-1.4-2s-1.2 1.3-.6 2.7c-.6.3-1.7.5-2.8.5H2.2c-.3.9-.4 1.8-.4 2.5z"
+                      fill="#2496ED"
+                    />
+                  </svg>
+                </div>
+                <span class="logo-label">Docker</span>
+              </div>
+              <div class="logo-item">
+                <div class="logo-tile">
+                  <svg viewBox="0 0 24 24">
+                    <circle cx="12" cy="12" r="2.6" fill="#326CE5" />
+                    <g stroke="#326CE5" stroke-width="1.3">
+                      <line x1="12" y1="12" x2="12" y2="3" />
+                      <line x1="12" y1="12" x2="19.4" y2="7.5" />
+                      <line x1="12" y1="12" x2="19.4" y2="16.5" />
+                      <line x1="12" y1="12" x2="12" y2="21" />
+                      <line x1="12" y1="12" x2="4.6" y2="16.5" />
+                      <line x1="12" y1="12" x2="4.6" y2="7.5" />
+                    </g>
+                    <g fill="#326CE5">
+                      <circle cx="12" cy="3" r="1.3" />
+                      <circle cx="19.4" cy="7.5" r="1.3" />
+                      <circle cx="19.4" cy="16.5" r="1.3" />
+                      <circle cx="12" cy="21" r="1.3" />
+                      <circle cx="4.6" cy="16.5" r="1.3" />
+                      <circle cx="4.6" cy="7.5" r="1.3" />
+                    </g>
+                  </svg>
+                </div>
+                <span class="logo-label">Kubernetes</span>
+              </div>
+              <div class="logo-item">
+                <div class="logo-tile">
+                  <svg viewBox="0 0 24 24">
+                    <g fill="#D24939">
+                      <rect x="10.8" y="1.5" width="2.4" height="3.2" rx=".7" />
+                      <rect
+                        x="10.8"
+                        y="19.3"
+                        width="2.4"
+                        height="3.2"
+                        rx=".7"
+                      />
+                      <rect
+                        x="10.8"
+                        y="1.5"
+                        width="2.4"
+                        height="3.2"
+                        rx=".7"
+                        transform="rotate(45 12 12)"
+                      />
+                      <rect
+                        x="10.8"
+                        y="19.3"
+                        width="2.4"
+                        height="3.2"
+                        rx=".7"
+                        transform="rotate(45 12 12)"
+                      />
+                      <rect
+                        x="10.8"
+                        y="1.5"
+                        width="2.4"
+                        height="3.2"
+                        rx=".7"
+                        transform="rotate(90 12 12)"
+                      />
+                      <rect
+                        x="10.8"
+                        y="19.3"
+                        width="2.4"
+                        height="3.2"
+                        rx=".7"
+                        transform="rotate(90 12 12)"
+                      />
+                      <rect
+                        x="10.8"
+                        y="1.5"
+                        width="2.4"
+                        height="3.2"
+                        rx=".7"
+                        transform="rotate(135 12 12)"
+                      />
+                      <rect
+                        x="10.8"
+                        y="19.3"
+                        width="2.4"
+                        height="3.2"
+                        rx=".7"
+                        transform="rotate(135 12 12)"
+                      />
+                    </g>
+                    <circle cx="12" cy="12" r="5.6" fill="#D24939" />
+                    <circle cx="12" cy="12" r="2.6" fill="#11151F" />
+                  </svg>
+                </div>
+                <span class="logo-label">Jenkins</span>
+              </div>
+              <div class="logo-item">
+                <div class="logo-tile">
+                  <svg viewBox="0 0 24 24">
+                    <rect
+                      x="3"
+                      y="13"
+                      width="3.2"
+                      height="8"
+                      rx="1"
+                      fill="#7B42BC"
+                    />
+                    <rect
+                      x="8"
+                      y="7"
+                      width="3.2"
+                      height="14"
+                      rx="1"
+                      fill="#7B42BC"
+                    />
+                    <rect
+                      x="13"
+                      y="3"
+                      width="3.2"
+                      height="18"
+                      rx="1"
+                      fill="#7B42BC"
+                    />
+                    <rect
+                      x="18"
+                      y="10"
+                      width="3.2"
+                      height="11"
+                      rx="1"
+                      fill="#7B42BC"
+                      opacity=".6"
+                    />
+                  </svg>
+                </div>
+                <span class="logo-label">Terraform</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Testing -->
+          <div class="tab-panel" id="panel-testing">
+            <div class="logo-grid">
+              <div class="logo-item">
+                <div class="logo-tile">
+                  <svg viewBox="0 0 24 24">
+                    <circle
+                      cx="12"
+                      cy="12"
+                      r="10"
+                      fill="none"
+                      stroke="#C21325"
+                      stroke-width="1.5"
+                    />
+                    <g fill="#C21325">
+                      <ellipse cx="12" cy="7.2" rx="2.3" ry="3.4" />
+                      <ellipse
+                        cx="12"
+                        cy="7.2"
+                        rx="2.3"
+                        ry="3.4"
+                        transform="rotate(72 12 12)"
+                      />
+                      <ellipse
+                        cx="12"
+                        cy="7.2"
+                        rx="2.3"
+                        ry="3.4"
+                        transform="rotate(144 12 12)"
+                      />
+                      <ellipse
+                        cx="12"
+                        cy="7.2"
+                        rx="2.3"
+                        ry="3.4"
+                        transform="rotate(216 12 12)"
+                      />
+                      <ellipse
+                        cx="12"
+                        cy="7.2"
+                        rx="2.3"
+                        ry="3.4"
+                        transform="rotate(288 12 12)"
+                      />
+                    </g>
+                    <circle cx="12" cy="12" r="1.8" fill="#11151F" />
+                  </svg>
+                </div>
+                <span class="logo-label">Jest</span>
+              </div>
+              <div class="logo-item">
+                <div class="logo-tile">
+                  <svg viewBox="0 0 24 24">
+                    <polygon
+                      points="12,3 20,7.5 20,16.5 12,21 4,16.5 4,7.5"
+                      fill="none"
+                      stroke="#69D3A7"
+                      stroke-width="1.6"
+                    />
+                    <polygon
+                      points="12,7 16,9.2 16,14.8 12,17 8,14.8 8,9.2"
+                      fill="#69D3A7"
+                      opacity=".4"
+                    />
+                  </svg>
+                </div>
+                <span class="logo-label">Cypress</span>
+              </div>
+              <div class="logo-item">
+                <div
+                  class="logo-tile"
+                  style="--tg: rgba(255, 178, 94, 0.4); color: var(--accent-2)"
+                >
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <circle cx="10" cy="10" r="6" />
+                    <path d="M15 15l6 6" />
+                    <path d="M7.5 10l1.8 1.8L13 8.3" />
+                  </svg>
+                </div>
+                <span class="logo-label">Testing Library</span>
+              </div>
+              <div class="logo-item">
+                <div
+                  class="logo-tile"
+                  style="
+                    --tg: rgba(79, 214, 196, 0.4);
+                    color: var(--accent-teal);
+                  "
+                >
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <circle cx="12" cy="12" r="8" />
+                    <path d="M9 12l2 2 4-4" />
+                  </svg>
+                </div>
+                <span class="logo-label">Test Automation</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Practices -->
+          <div class="tab-panel" id="panel-practices">
+            <div class="logo-grid">
+              <div class="logo-item">
+                <div
+                  class="logo-tile"
+                  style="--tg: rgba(108, 140, 255, 0.4); color: var(--accent)"
+                >
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <circle cx="12" cy="5" r="2.2" />
+                    <circle cx="5" cy="17" r="2.2" />
+                    <circle cx="19" cy="17" r="2.2" />
+                    <path d="M12 7.2v3M10.3 12l-3.6 3M13.7 12l3.6 3" />
+                  </svg>
+                </div>
+                <span class="logo-label">Microservices</span>
+              </div>
+              <div class="logo-item">
+                <div
+                  class="logo-tile"
+                  style="--tg: rgba(255, 178, 94, 0.4); color: var(--accent-2)"
+                >
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.7"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <rect x="3" y="5" width="12" height="9" rx="1.5" />
+                    <path d="M3 8h12" />
+                    <rect x="9" y="11" width="12" height="9" rx="1.5" />
+                    <path d="M9 14h12" />
+                  </svg>
+                </div>
+                <span class="logo-label">Micro Frontend</span>
+              </div>
+              <div class="logo-item">
+                <div
+                  class="logo-tile"
+                  style="
+                    --tg: rgba(79, 214, 196, 0.4);
+                    color: var(--accent-teal);
+                  "
+                >
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.7"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path d="M4 12a8 8 0 0113.9-5.4M20 12a8 8 0 01-13.9 5.4" />
+                    <path d="M17 3.5V7h3.5M7 20.5V17H3.5" />
+                    <path d="M9.5 12l1.7 1.7L15 10" />
+                  </svg>
+                </div>
+                <span class="logo-label">TDD</span>
+              </div>
+              <div class="logo-item">
+                <div
+                  class="logo-tile"
+                  style="--tg: rgba(108, 140, 255, 0.4); color: var(--accent)"
+                >
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path d="M3 12a9 9 0 0115-6.7" />
+                    <path d="M18 3v4.5h-4.5" />
+                    <path d="M21 12a9 9 0 01-15 6.7" />
+                    <path d="M6 21v-4.5h4.5" />
+                  </svg>
+                </div>
+                <span class="logo-label">Agile/Scrum</span>
+              </div>
+              <div class="logo-item">
+                <div
+                  class="logo-tile"
+                  style="--tg: rgba(255, 178, 94, 0.4); color: var(--accent-2)"
+                >
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.7"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path d="M12 19l7-7 3 3-7 7-3-3z" />
+                    <path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18" />
+                    <path d="M2 2l7.586 7.586" />
+                    <circle cx="11" cy="11" r="2" />
+                  </svg>
+                </div>
+                <span class="logo-label">UI/UX</span>
+              </div>
+              <div class="logo-item">
+                <div
+                  class="logo-tile"
+                  style="
+                    --tg: rgba(79, 214, 196, 0.4);
+                    color: var(--accent-teal);
+                  "
+                >
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.7"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <rect x="2" y="4" width="14" height="10" rx="1.2" />
+                    <path d="M2 15h14" />
+                    <rect x="17" y="9" width="5" height="9" rx="1" />
+                  </svg>
+                </div>
+                <span class="logo-label">Responsive Design</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ EDUCATION ============ -->
+      <section id="education">
+        <div class="wrap">
+          <div class="sec-head reveal">
+            <div>
+              <span class="eyebrow">Background</span>
+              <h2 class="sec-title" style="margin-top: 14px">Education</h2>
+            </div>
+          </div>
+          <div class="edu-grid">
+            <div class="edu-card reveal">
+              <span class="edu-school"
+                >Northeastern University · Boston, MA</span
+              >
+              <h3 class="edu-deg">M.S. in Software Engineering Systems</h3>
+              <span class="edu-date mono">Expected Dec 2026</span>
+            </div>
+            <div class="edu-card reveal">
+              <span class="edu-school">Mumbai University · Mumbai, IN</span>
+              <h3 class="edu-deg">
+                B.E. in Electronics &amp; Telecommunication Engineering
+              </h3>
+              <span class="edu-date mono">May 2022</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ CONTACT ============ -->
+      <section id="contact">
+        <div class="wrap">
+          <div class="contact-box reveal">
+            <h2 class="contact-title">Let's build something.</h2>
+            <p class="contact-sub">
+              Open to full-stack, cloud, and platform engineering roles. Always
+              happy to talk shop about systems, infrastructure, or AI tooling.
+            </p>
+            <div class="contact-actions">
+              <a
+                class="btn btn-primary"
+                href="mailto:salonimathure20@gmail.com"
+              >
+                <svg
+                  width="15"
+                  height="15"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                >
+                  <path d="M4 4h16v16H4z" opacity="0" />
+                  <path d="M4 6h16v12H4z" />
+                  <path d="M4 6l8 7 8-7" />
+                </svg>
+                salonimathure20@gmail.com
+              </a>
+              <a class="btn btn-ghost" href="tel:5187041567">518.704.1567</a>
+            </div>
+            <div class="contact-links">
+              <a
+                href="https://github.com/salonimathure20"
+                target="_blank"
+                rel="noopener"
+              >
+                <svg
+                  width="15"
+                  height="15"
+                  viewBox="0 0 24 24"
+                  fill="currentColor"
+                >
+                  <path
+                    d="M12 2C6.48 2 2 6.58 2 12.25c0 4.53 2.87 8.37 6.84 9.73.5.1.68-.22.68-.49 0-.24-.01-.87-.01-1.71-2.78.62-3.37-1.36-3.37-1.36-.45-1.18-1.11-1.49-1.11-1.49-.91-.64.07-.63.07-.63 1 .07 1.53 1.05 1.53 1.05.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.06 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.31.1-2.72 0 0 .84-.28 2.75 1.05a9.3 9.3 0 015 0c1.91-1.33 2.75-1.05 2.75-1.05.55 1.41.2 2.46.1 2.72.64.72 1.03 1.63 1.03 2.75 0 3.93-2.34 4.79-4.57 5.05.36.32.68.94.68 1.9 0 1.37-.01 2.47-.01 2.81 0 .27.18.6.69.49A10.26 10.26 0 0022 12.25C22 6.58 17.52 2 12 2z"
+                  />
+                </svg>
+                GitHub
+              </a>
+              <a
+                href="https://linkedin.com/in/saloni-mathure"
+                target="_blank"
+                rel="noopener"
+              >
+                <svg
+                  width="15"
+                  height="15"
+                  viewBox="0 0 24 24"
+                  fill="currentColor"
+                >
+                  <path
+                    d="M4.98 3.5a2.5 2.5 0 11-.02 5.001A2.5 2.5 0 014.98 3.5zM3 9h4v12H3zM9 9h3.8v1.7h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1V21h-4v-5.6c0-1.34-.02-3.06-1.87-3.06-1.87 0-2.16 1.46-2.16 2.96V21H9z"
+                  />
+                </svg>
+                LinkedIn
+              </a>
+              <span
+                ><svg
+                  width="15"
+                  height="15"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  style="vertical-align: -2px; margin-right: 6px"
+                >
+                  <path
+                    d="M12 21s-7-6.5-7-11.5A7 7 0 0119 9.5C19 14.5 12 21 12 21z"
+                  />
+                  <circle cx="12" cy="9.5" r="2.5" /></svg
+                >Boston, MA · Open to relocate</span
+              >
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap">© 2026 Saloni Mathure. Built with care.</div>
+    </footer>
+
+    <script>
+      // ---------- Theme toggle ----------
+      (function () {
+        const root = document.documentElement;
+        const btn = document.getElementById("themeToggle");
+        const iconMoon = document.getElementById("iconMoon");
+        let theme = "dark";
+        root.setAttribute("data-theme", theme);
+        updateIcon();
+
+        btn.addEventListener("click", function () {
+          theme = theme === "dark" ? "light" : "dark";
+          root.setAttribute("data-theme", theme);
+          updateIcon();
+        });
+
+        function updateIcon() {
+          if (theme === "light") {
+            iconMoon.innerHTML =
+              '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>';
+          } else {
+            iconMoon.innerHTML =
+              '<path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/>';
+          }
+        }
+      })();
+
+      // ---------- Mobile menu ----------
+      (function () {
+        const menuBtn = document.getElementById("menuToggle");
+        const menu = document.getElementById("mobileMenu");
+        menuBtn.addEventListener("click", function () {
+          menu.classList.toggle("open");
+        });
+        menu.querySelectorAll("a").forEach(function (a) {
+          a.addEventListener("click", function () {
+            menu.classList.remove("open");
+          });
+        });
+      })();
+
+      // ---------- Skills tabs ----------
+      (function () {
+        const tabs = document.querySelectorAll(".tab-btn");
+        const panels = document.querySelectorAll(".tab-panel");
+        tabs.forEach(function (tab) {
+          tab.addEventListener("click", function () {
+            tabs.forEach(function (t) {
+              t.classList.remove("active");
+            });
+            panels.forEach(function (p) {
+              p.classList.remove("active");
+            });
+            tab.classList.add("active");
+            const panel = document.getElementById("panel-" + tab.dataset.tab);
+            if (panel) panel.classList.add("active");
+          });
+        });
+      })();
+
+      // ---------- Scroll reveal ----------
+      (function () {
+        const items = document.querySelectorAll(".reveal");
+        const io = new IntersectionObserver(
+          function (entries) {
+            entries.forEach(function (e) {
+              if (e.isIntersecting) {
+                e.target.classList.add("in");
+                io.unobserve(e.target);
+              }
+            });
+          },
+          { threshold: 0.12 },
+        );
+        items.forEach(function (el) {
+          io.observe(el);
+        });
+      })();
+
+      // ---------- 3D hero stack: auto depth cycling every second ----------
+      (function () {
+        const stack = document.getElementById("heroStack");
+        if (!stack) return;
+        const reduceMotion = window.matchMedia(
+          "(prefers-reduced-motion: reduce)",
+        ).matches;
+
+        const layers = {
+          ui: stack.querySelector(".layer-ui"),
+          service: stack.querySelector(".layer-service"),
+          data: stack.querySelector(".layer-data"),
+          cloud: stack.querySelector(".layer-cloud"),
+        };
+        let order = ["ui", "service", "data", "cloud"];
+        const depthZ = [92, 60, 30, 0];
+        const depthScale = [1, 0.965, 0.93, 0.895];
+        const depthOpacity = [1, 0.92, 0.8, 0.62];
+
+        function applyOrder() {
+          order.forEach(function (key, i) {
+            const el = layers[key];
+            if (!el) return;
+            el.style.transform =
+              "translateZ(" + depthZ[i] + "px) scale(" + depthScale[i] + ")";
+            el.style.opacity = depthOpacity[i];
+            el.style.zIndex = String(10 - i);
+          });
+        }
+        applyOrder();
+
+        if (reduceMotion) return;
+
+        function cycle() {
+          order.push(order.shift());
+          applyOrder();
+        }
+        let timer = setInterval(cycle, 1000);
+
+        document.addEventListener("visibilitychange", function () {
+          if (document.hidden) {
+            clearInterval(timer);
+          } else {
+            timer = setInterval(cycle, 1000);
+          }
+        });
+      })();
+
+      // ---------- 3D hero stack: mousemove parallax tilt ----------
+      (function () {
+        const stack = document.getElementById("heroStack");
+        if (!stack) return;
+        const reduceMotion = window.matchMedia(
+          "(prefers-reduced-motion: reduce)",
+        ).matches;
+        if (reduceMotion) return;
+        const baseX = 52,
+          baseZ = -38;
+        window.addEventListener(
+          "mousemove",
+          function (e) {
+            const px = e.clientX / window.innerWidth - 0.5;
+            const py = e.clientY / window.innerHeight - 0.5;
+            stack.style.transform =
+              "rotateX(" +
+              (baseX - py * 14) +
+              "deg) rotateZ(" +
+              (baseZ + px * 14) +
+              "deg)";
+          },
+          { passive: true },
+        );
+      })();
+    </script>
+  </body>
+</html>
